@@ -46,22 +46,25 @@ All personal content lives in [`src/content/`](src/content). Presentation compon
 
 | File            | Contains                                             |
 | --------------- | ---------------------------------------------------- |
-| `profile.ts`    | Name, title, positioning, statement, About narrative |
+| `profile.ts`    | Name, title, positioning, About narrative |
+| `results.ts`    | Measured before/after load times |
+| `incidents.ts`  | Production problems: symptom, cause, fix, lesson |
 | `skills.ts`     | Skill categories and how each skill has been used    |
-| `experience.ts` | Professional experience and education                |
-| `projects.ts`   | Selected works (also drives `/work/[slug]` pages)    |
+| `experience.ts` | Experience by year, and education |
+| `projects.ts`   | Projects: brief, scope, design decisions (drives `/work/[slug]`) |
 | `contact.ts`    | Email and social links                               |
 | `navigation.ts` | Header navigation                                    |
 
-### Replacing placeholder images
+### What not to publish
 
-Every project image is currently a generated placeholder in `public/projects/<slug>/`. Each one is labelled "Placeholder image", and its gallery caption shows a "Placeholder" tag. To replace one:
+This repository is public. Keep these out of `src/content/` and `public/`:
 
-1. Put the real file in `public/projects/<slug>/` (PNG, JPG, WebP or AVIF; recommended widths 1600px for covers and wide images, 1200px for half-width ones).
-2. In `src/content/projects.ts`, replace the `placeholder(...)` / `placeholderGallery(...)` call with an object `{ src, alt, width, height }` (and a real `caption` for gallery items). Leave `placeholder` out, or set it to `false`.
-3. Keep the important part of each image away from its edges. Parallax crops about 6% on each side and up to about 11% at the top and bottom.
+- Client screenshots, even blurred ones, unless the company has approved them
+- Customer data, internal URLs, interface codes and server details
+- Security issues that are still open
+- Figures that were not measured, and work that has not shipped (mark it `in development`)
 
-Setting `cover: null` falls back to the typographic artwork; an empty `gallery: []` hides the gallery section.
+Project illustrations are drawn in code: `src/components/ui/ProjectVisual/ProjectVisual.tsx`, one per `DiagramKind`.
 
 Fields that are still unknown are `null` (or empty arrays). The UI omits them or shows an explicit placeholder; it never fills them with invented data. Search for `TODO(owner)` to find everything still waiting on input.
 

@@ -10,38 +10,30 @@ interface CaseOverviewProps {
   index: string;
 }
 
-/** Focus, technical context and detail sections — verified fields only. */
+/** Problem, contribution and outcome first; then what was built, then the stack. */
 export function CaseOverview({ project, index }: CaseOverviewProps) {
+  const { problem, contribution, outcome } = project.brief;
+  const brief = [
+    { label: 'The problem', text: problem },
+    { label: 'My part', text: contribution },
+    { label: 'Outcome', text: outcome },
+  ];
+
   return (
     <section className={styles.section} aria-labelledby="overview-title">
       <Container>
-        <SectionHeader id="overview-title" index={index} label="Overview" title="What the work involves." />
+        <Reveal as="dl" className={styles.brief}>
+          {brief.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </Reveal>
+
+        <SectionHeader id="overview-title" index={index} label="Scope" title="What I built." />
 
         <div className={styles.blocks}>
-          {project.highlights.length > 0 ? (
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockTitle}>Focus</h3>
-              <ul className={styles.highlights}>
-                {project.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Reveal>
-          ) : null}
-
-          {project.stack.length > 0 ? (
-            <Reveal className={styles.block}>
-              <h3 className={styles.blockTitle}>Technical context</h3>
-              <ul className={styles.tags}>
-                {project.stack.map((tech) => (
-                  <li key={tech}>
-                    <Tag>{tech}</Tag>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ) : null}
-
           {project.sections.map((section) => (
             <Reveal key={section.title} className={styles.block}>
               <h3 className={styles.blockTitle}>{section.title}</h3>
@@ -52,6 +44,19 @@ export function CaseOverview({ project, index }: CaseOverviewProps) {
               </ul>
             </Reveal>
           ))}
+
+          {project.stack.length > 0 ? (
+            <Reveal className={styles.block}>
+              <h3 className={styles.blockTitle}>Built with</h3>
+              <ul className={styles.tags}>
+                {project.stack.map((tech) => (
+                  <li key={tech}>
+                    <Tag>{tech}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
         </div>
       </Container>
     </section>

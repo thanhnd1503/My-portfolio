@@ -1,6 +1,7 @@
 import { Hero } from '@/components/sections/Hero/Hero';
-import { Statement } from '@/components/sections/Statement/Statement';
+import { Results } from '@/components/sections/Results/Results';
 import { SelectedWorks } from '@/components/sections/SelectedWorks/SelectedWorks';
+import { Incidents } from '@/components/sections/Incidents/Incidents';
 import { Capabilities } from '@/components/sections/Capabilities/Capabilities';
 import { Experience } from '@/components/sections/Experience/Experience';
 import { About } from '@/components/sections/About/About';
@@ -11,8 +12,9 @@ export default function HomePage() {
     <>
       <main id="main">
         <Hero />
-        <Statement />
+        <Results />
         <SelectedWorks />
+        <Incidents />
         <Capabilities />
         <Experience />
         <About />

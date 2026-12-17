@@ -14,8 +14,8 @@ export function SelectedWorks() {
           id="work-title"
           index="02"
           label="Selected Works"
-          title="Systems I have worked on."
-          intro="Enterprise CRM and automotive retail platforms built at Hanbiro VN for Korean clients."
+          title="Four systems, and my part in each."
+          intro="Team products built at Hanbiro VN. The drawings are simplified schematics, not client screens."
         />
       </Container>
 
@@ -25,9 +25,9 @@ export function SelectedWorks() {
       */}
       <WorksShowcase className={styles.viewport}>
         <Reveal as="ul" className={styles.track} each data-works-track>
-          {projects.map((project, i) => (
+          {projects.map((project) => (
             <li key={project.slug} className={styles.slide} data-works-slide>
-              <ProjectCard project={project} priority={i === 0} />
+              <ProjectCard project={project} />
             </li>
           ))}
         </Reveal>

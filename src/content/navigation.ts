@@ -1,9 +1,10 @@
 import type { NavItem } from '@/types/content';
 
 export const navigation: readonly NavItem[] = [
+  { label: 'Results', href: '/#results' },
   { label: 'Work', href: '/#work' },
-  { label: 'Capabilities', href: '/#capabilities' },
+  { label: 'Incidents', href: '/#incidents' },
+  { label: 'Skills', href: '/#skills' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'About', href: '/#about' },
   { label: 'Contact', href: '/#contact' },
 ];

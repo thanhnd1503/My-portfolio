@@ -22,7 +22,7 @@ export interface Profile {
   /** Shown wherever `name` is still null. */
   namePlaceholder: string;
   title: string;
-  /** Short split title used in the hero (e.g. two lines). */
+  /** Short split title used in the hero (e.g. two lines) and Open Graph card. */
   titleLines: readonly string[];
   positioning: string;
   location: string;
@@ -31,13 +31,26 @@ export interface Profile {
   languages: readonly { name: string; level: string }[];
 }
 
-export interface Statement {
-  /** Large statement copy. Rendered as a single heading. */
-  lead: string;
-  /** Supporting paragraph under the statement. */
-  body: string;
-  /** Areas of practical focus. */
-  focusAreas: readonly string[];
+/** A before/after measurement. Only figures recorded at the time of the work. */
+export interface Result {
+  id: string;
+  title: string;
+  /** What changed technically, in one sentence. */
+  how: string;
+  /** Seconds. */
+  before: number;
+  after: number;
+  /** True when the recorded "after" value was approximate. */
+  approximate?: boolean;
+}
+
+/** A production problem, told without naming the client. */
+export interface Incident {
+  id: string;
+  symptom: string;
+  cause: string;
+  fix: string;
+  lesson: string;
 }
 
 /**
@@ -62,6 +75,14 @@ export interface SkillCategory {
   skills: readonly Skill[];
 }
 
+export interface ExperienceYear {
+  year: string;
+  title: string;
+  body: string;
+  /** A figure taken from Git, with its scope stated. */
+  fact: string;
+}
+
 export interface ExperienceEntry {
   id: string;
   role: string;
@@ -69,6 +90,7 @@ export interface ExperienceEntry {
   organization: Pending<string>;
   period: Period;
   focus: string;
+  years: readonly ExperienceYear[];
   responsibilities: readonly string[];
   technologies: readonly string[];
 }
@@ -87,28 +109,6 @@ export interface EducationEntry {
 
 /** Whether a project was professional work or a personal/learning project. */
 export type ProjectContext = 'professional' | 'personal';
-
-export interface ProjectImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  /** true = generated stand-in (public/projects/*.svg). Replace with a real image. */
-  placeholder?: boolean;
-  /**
-   * 'cover' (default): fills the frame, cropped by the frame ratio and parallax.
-   * 'contain': shown whole — the frame takes the image's own ratio and image
-   * parallax / hover zoom are off. Use for UI screenshots.
-   */
-  fit?: 'cover' | 'contain';
-}
-
-export interface GalleryItem {
-  image: ProjectImage;
-  caption: string;
-  /** wide = full row; half = shares a row with the next half item (from tablet up). */
-  layout: 'wide' | 'half';
-}
 
 export interface ArchitectureLayer {
   id: string;
@@ -138,6 +138,26 @@ export interface ProjectSection {
   items: readonly string[];
 }
 
+/** The three things a reader needs before any detail. */
+export interface ProjectBrief {
+  problem: string;
+  contribution: string;
+  outcome: string;
+}
+
+/** One design decision, explained as steps plus what it costs. */
+export interface ProjectDecision {
+  id: string;
+  title: string;
+  status: 'shipped' | 'in development';
+  context: string;
+  steps: readonly string[];
+  tradeoff: string;
+}
+
+/** Which original schematic illustrates the project (see ui/ProjectVisual). */
+export type DiagramKind = 'renewal' | 'commerce' | 'accounting' | 'analytics';
+
 export interface Project {
   slug: string;
   index: string;
@@ -157,11 +177,11 @@ export interface Project {
   highlights: readonly string[];
   /** Additional verified detail sections for the case page. */
   sections: readonly ProjectSection[];
-  cover: Pending<ProjectImage>;
+  diagram: DiagramKind;
+  brief: ProjectBrief;
+  decisions: readonly ProjectDecision[];
   /** Verified technical overview for the case page. `null` = section omitted. */
   architecture: Pending<ArchitectureShowcase>;
-  /** Case page images. Empty = section omitted. */
-  gallery: readonly GalleryItem[];
   /** Public URL of the live project, if the owner wants to share one. */
   url: Pending<string>;
 }
@@ -169,11 +189,10 @@ export interface Project {
 export interface AboutContent {
   heading: string;
   paragraphs: readonly string[];
-  principles: readonly string[];
   exploring: readonly string[];
 }
 
-export type ContactKind = 'email' | 'github' | 'linkedin' | 'portfolio';
+export type ContactKind = 'email' | 'github' | 'linkedin';
 
 export interface ContactLink {
   kind: ContactKind;

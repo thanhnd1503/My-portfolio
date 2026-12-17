@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import { canonicalFor, metadataBase, ogImage, profile, site } from '@/content';
 import { displayName } from '@/lib/format';
 import { SiteHeader } from '@/components/layout/SiteHeader/SiteHeader';
@@ -7,17 +6,12 @@ import { SkipLink } from '@/components/layout/SkipLink/SkipLink';
 import { ScrollProgress } from '@/components/motion/ScrollProgress/ScrollProgress';
 import { Cursor } from '@/components/layout/Cursor/Cursor';
 import { RouteTransition } from '@/components/layout/RouteTransition/RouteTransition';
+// Self-hosted fonts: the build needs no network access to Google Fonts.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
 import './globals.scss';
-
-const sans = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-sans', display: 'swap' });
-const display = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-});
-const mono = JetBrains_Mono({ subsets: ['latin', 'vietnamese'], variable: '--font-mono', display: 'swap' });
 
 const name = displayName(profile);
 const homeCanonical = canonicalFor('/');
@@ -78,7 +72,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
         {personJsonLd ? (

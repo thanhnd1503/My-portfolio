@@ -14,6 +14,9 @@
     "build:pages": "NEXT_OUTPUT=export NEXT_PUBLIC_BASE_PATH=/My-portfolio NEXT_PUBLIC_SITE_URL=https://thanhnd1503.github.io/My-portfolio next build"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.1",
     "next": "^16.4.5",

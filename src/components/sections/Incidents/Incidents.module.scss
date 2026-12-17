@@ -1,0 +1,66 @@
+@use 'mixins' as *;
+
+.section {
+  padding-block: var(--section-space);
+  background: var(--color-surface);
+}
+
+.list {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 5rem) var(--gutter);
+
+  @include from(tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Subgrid keeps symptom, facts and lesson aligned between the two columns.
+.incident {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line-strong);
+
+  @include from(tablet) {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+
+.symptom {
+  @include display;
+  font-size: var(--text-xl);
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.facts {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  max-width: 54ch;
+
+  > div {
+    display: grid;
+    gap: 0.25rem;
+
+    @include from(desktop) {
+      grid-template-columns: 5rem 1fr;
+    }
+  }
+
+  dt {
+    @include label;
+    padding-top: 0.3rem;
+  }
+}
+
+.lesson {
+  max-width: 54ch;
+  color: var(--color-accent);
+
+  @include from(desktop) {
+    padding-left: 5rem;
+  }
+}

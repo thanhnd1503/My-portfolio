@@ -10,7 +10,7 @@ export function About() {
       <Container className={styles.layout}>
         <div className={styles.intro}>
           <p className={styles.label}>
-            <span className={styles.index}>05</span> About
+            <span className={styles.index}>06</span> About
           </p>
           <SplitReveal as="h2" id="about-title" className={styles.heading}>
             {about.heading}
@@ -23,16 +23,7 @@ export function About() {
           ))}
         </Reveal>
 
-        <Reveal as="aside" className={styles.aside} aria-label="Principles and direction">
-          <div>
-            <h3 className={styles.asideTitle}>Values in practice</h3>
-            <ul className={styles.inlineList}>
-              {about.principles.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
+        <Reveal as="aside" className={styles.aside} aria-label="Languages and direction">
           <div>
             <h3 className={styles.asideTitle}>Currently exploring</h3>
             <ul className={styles.inlineList}>

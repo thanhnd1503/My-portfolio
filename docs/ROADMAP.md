@@ -63,3 +63,10 @@ Profile, experience, skills, projects, education and languages were updated from
 - Real project images to replace the placeholders in `public/projects/` (see README)
 - Per-project dates (optional; the resume only gives the employment period, so cards show the client instead)
 - Skills shown without a "Used professionally" label (JavaScript, HTML5/SCSS, CodeIgniter, AngularJS, Redis, Elasticsearch, Drizzle ORM, PostgreSQL, System Design, Data Modeling, Performance Optimization, Docker, Nginx, Prometheus & Grafana): add a context if wanted
+
+## Phase 5 — Evidence-led rebuild (Dec 2026)
+
+- New sections: Results and Incidents; Experience is told by year
+- Case pages lead with problem, contribution and outcome, then design decisions and trade-offs
+- Client screenshots removed; illustrations are SVG schematics
+- Fonts self-hosted, so the build does not depend on Google Fonts

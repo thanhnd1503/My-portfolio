@@ -12,18 +12,19 @@
 ```
 src/
   app/
-    layout.tsx             Root layout: fonts (next/font), metadata, header, skip link
-    page.tsx               Home: composes the seven sections
+    layout.tsx             Root layout: fonts (self-hosted via @fontsource), metadata, header, skip link
+    page.tsx               Home: composes the sections
     globals.scss           CSS custom properties (design tokens), reset, base styles
     not-found.tsx
     work/[slug]/page.tsx   Project detail pages (SSG via generateStaticParams)
   components/
     layout/                SiteHeader (+ client MobileNav), SkipLink
-    sections/              Hero, Statement, SelectedWorks, Capabilities,
-                           Experience, About, Contact — one folder each
+    sections/              Hero, Results, SelectedWorks, Incidents,
+                           Capabilities, Experience, About, Contact — one folder each
     case/                  Case-study page: CaseHero (+ client CaseIntro), CaseOverview,
-                           Architecture/ArchitectureShowcase, Gallery, ProjectPager
-    ui/                    Container, SectionHeader, Tag, MediaFrame, ProjectVisual
+                           Decisions, Architecture/ArchitectureShowcase,
+                           ProjectPager
+    ui/                    Container, SectionHeader, Tag, ProjectVisual (SVG schematics)
   content/                 Typed portfolio data (single source of truth)
   lib/format.ts            Pure helpers (period formatting, placeholder resolution)
   styles/                  _tokens.scss (breakpoints, easings), _mixins.scss
@@ -124,9 +125,7 @@ The hero's signature effect. There is no display headline and no photo: the page
 
 | Piece | File | Behaviour |
 | --- | --- | --- |
-| Vertical parallax | `motion/Parallax.tsx` (used by `ui/ProjectVisual`) | Scrubs `[data-parallax-media]` ±5% (±3% below desktop). With `parallax="unpinned"` it stands down while the works track is pinned. |
-| Pinned parallax | `SelectedWorks/WorksShowcase.tsx` | Media drift `xPercent −5 → 5` via `containerAnimation` tied to the track tween. |
-| Card hover | `ProjectCard.module.scss`, `ProjectVisual.module.scss` | Triggered by an ancestor's `data-hover-scope`. The zoom runs on `.inner`, never on the GSAP-driven `.media`. Fine pointers only. |
+| Card hover | `ProjectCard.module.scss`, `ProjectVisual.module.scss` | Triggered by an ancestor's `data-hover-scope`: connectors in the schematic start moving. Fine pointers only, off with reduced motion. |
 | Custom cursor | `layout/Cursor/` | Follower ring added alongside the native cursor (which stays visible). States: `default`, `link` (interactive elements), `view` (`data-cursor="view"`). Mouse pointers only; `display: none` on touch and coarse pointers; no lag with reduced motion. |
 | Route transition | `layout/RouteTransition/` | Capture-phase click interception for internal links to a different pathname: curtain covers, then `router.push`, then the curtain lifts once the new pathname renders. Skipped for same-page hashes, modifier clicks, `_blank`, downloads, and reduced motion. 2.5s safety reveal. |
 | Hash alignment | `RouteTransition.tsx` → `alignToHash()` | After fonts load and pins are created, re-scrolls to `#hash` (pin spacers shift anchors and ScrollTrigger refresh restores stale positions). Runs on first load and on every route change. |

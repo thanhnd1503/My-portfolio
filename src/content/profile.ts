@@ -1,6 +1,6 @@
-import type { Profile, Statement, AboutContent } from '@/types/content';
+import type { Profile, AboutContent } from '@/types/content';
 
-/** Identity & positioning. Source of truth: the owner's resume (Nov 2026). */
+/** Identity & positioning. Sources: the owner's resume (Nov 2026) and work reports 2024–2026. */
 export const profile: Profile = {
   name: 'NGUYEN DAT THANH',
   namePlaceholder: 'Your Name',
@@ -16,26 +16,12 @@ export const profile: Profile = {
   ],
 };
 
-export const statement: Statement = {
-  lead: 'Most of the work that keeps software dependable happens beneath the interface — in the APIs, the data, and the decisions about structure.',
-  body: 'I am a backend engineer at Hanbiro VN, working on enterprise CRM and automotive retail platforms for Korean clients. Day to day, that means building APIs, modernizing legacy systems, and keeping production stable — and explaining what went wrong, and why, when it is not.',
-  focusAreas: [
-    'Designing RESTful APIs and service architecture',
-    'Modernizing legacy PHP / AngularJS platforms',
-    'Database optimization and production-safe data operations',
-    'Access control with RBAC and SSO',
-    'Observability with Prometheus and Grafana',
-    'Incident response and root cause analysis',
-  ],
-};
-
 export const about: AboutContent = {
   heading: 'How things work, underneath.',
   paragraphs: [
-    'What interests me most in software is what happens after a button is pressed. How a request moves through a system — where it is validated, how data is shaped and stored, what happens when something fails — is the part of the work that holds my attention.',
-    'Most of my work is on enterprise platforms for Korean automotive clients, across both backend and frontend. Production work has taught me to value maintainable code, careful changes to live data, and clear written explanations — I write incident reports in both Vietnamese and English for Korean stakeholders. I also use AI tools such as Claude Code in day-to-day operations work.',
-    'I am now extending my backend practice toward platform engineering and solution architecture: infrastructure, observability, and system design. I treat this as a long, deliberate path of learning, with the goal of eventually working as a Solution Architect.',
+    'What holds my attention is what happens after a button is pressed: where a request is validated, how the data is stored, and what is left behind when a step fails halfway.',
+    'I started by maintaining PHP systems that other people had written, which taught me to read before changing anything. Since then I have moved to building new services, and I still work on both sides: the API and the screen that uses it. I write incident reports in Vietnamese and English, and I use AI tools such as Claude Code in daily work.',
+    'Next I want to go deeper into platform engineering and, over time, solution architecture.',
   ],
-  principles: ['End-to-end ownership', 'Maintainable code', 'Production safety', 'Practical solutions'],
-  exploring: ['Platform engineering', 'System design', 'Observability', 'Solution architecture'],
+  exploring: ['Platform engineering', 'System design', 'Observability'],
 };

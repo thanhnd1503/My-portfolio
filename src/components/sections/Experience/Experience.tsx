@@ -10,7 +10,7 @@ export function Experience() {
   return (
     <section id="experience" className={styles.section} aria-labelledby="experience-title" data-section="experience">
       <Container>
-        <SectionHeader id="experience-title" index="04" label="Career" title="Experience & education." />
+        <SectionHeader id="experience-title" index="05" label="Career" title="Three years, three kinds of work." />
 
         <h3 className={styles.groupTitle}>Professional experience</h3>
         <Reveal as="ol" className={styles.list} each>
@@ -24,7 +24,21 @@ export function Experience() {
                 <p className={styles.focus}>{entry.focus}</p>
               </div>
 
+              <ol className={styles.years}>
+                {entry.years.map((item) => (
+                  <li key={item.year} className={styles.year}>
+                    <p className={styles.yearLabel}>{item.year}</p>
+                    <div className={styles.yearBody}>
+                      <h5 className={styles.yearTitle}>{item.title}</h5>
+                      <p>{item.body}</p>
+                      <p className={styles.fact}>{item.fact}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
               <div className={styles.details}>
+                <h5 className={styles.detailsTitle}>Day to day</h5>
                 <ul className={styles.responsibilities}>
                   {entry.responsibilities.map((item) => (
                     <li key={item}>{item}</li>

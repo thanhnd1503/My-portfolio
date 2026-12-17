@@ -3,9 +3,10 @@ import type { SkillCategory } from '@/types/content';
 /**
  * Categories follow the owner's resume (Nov 2026).
  * `professional` is set where the resume's experience section shows the
- * technology in use, or where the owner confirmed it (Git, Claude Code).
- * Items left as `null` are listed without a label; AngularJS, PostgreSQL and
- * Prometheus & Grafana are intentionally unlabelled (owner's choice).
+ * technology in use, where the repositories show it, or where the owner
+ * confirmed it (Git, Claude Code).
+ * Items left as `null` are listed under “Also”; AngularJS, PostgreSQL and
+ * Prometheus & Grafana are intentionally left there (owner's choice).
  */
 export const skillCategories: readonly SkillCategory[] = [
   {
@@ -30,7 +31,7 @@ export const skillCategories: readonly SkillCategory[] = [
       { name: 'Express.js', context: 'professional' },
       { name: 'React', context: 'professional' },
       { name: 'Next.js (App Router)', context: 'professional' },
-      { name: 'CodeIgniter', context: null },
+      { name: 'CodeIgniter', context: 'professional' },
       { name: 'AngularJS', context: null },
     ],
   },
@@ -55,9 +56,8 @@ export const skillCategories: readonly SkillCategory[] = [
     skills: [
       { name: 'RESTful APIs', context: 'professional' },
       { name: 'RBAC & SSO Authentication', context: 'professional' },
-      { name: 'System Design', context: null },
-      { name: 'Data Modeling', context: null },
-      { name: 'Performance Optimization', context: null },
+      { name: 'Transactions & Row Locking', context: 'professional' },
+      { name: 'System Integration', context: 'professional' },
     ],
   },
   {
@@ -87,10 +87,3 @@ export const skillCategories: readonly SkillCategory[] = [
     ],
   },
 ];
-
-export const skillContextLabels = {
-  professional: 'Used professionally',
-  training: 'Formal training',
-  personal: 'Personal projects',
-  learning: 'Currently learning',
-} as const;

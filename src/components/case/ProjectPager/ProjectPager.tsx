@@ -35,7 +35,7 @@ export function ProjectPager({ previous, next }: ProjectPagerProps) {
               {label} — {project.index}
             </span>
             <span className={styles.title}>{project.title}</span>
-            <ProjectVisual project={project} parallax="off" sizes="(min-width: 768px) 40vw, 100vw" className={styles.thumb} />
+            <ProjectVisual project={project} className={styles.thumb} />
           </Link>
         ))}
       </Container>

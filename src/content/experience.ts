@@ -1,26 +1,44 @@
 import type { ExperienceEntry, EducationEntry } from '@/types/content';
 
-/** Source of truth: the owner's resume (Nov 2026). */
+/**
+ * Sources: the owner's resume (Nov 2026), work reports 2024–2026, and Git.
+ * Commit counts exclude merge commits (clones of 17 Dec 2026). They show
+ * involvement, not difficulty or quality.
+ */
 export const experience: readonly ExperienceEntry[] = [
   {
     id: 'hanbiro-vn',
     role: 'Full-Stack / Backend Engineer',
     organization: 'Hanbiro VN',
     period: { start: 'Dec 2023', end: 'present' },
-    focus:
-      'Backend feature development, legacy modernization and production operations for enterprise CRM and automotive retail platforms serving Korean clients — Kolon Mobility Group, BMW Dongsung and National Motors.',
-    responsibilities: [
-      'Developed many new features, taking full ownership of each from start to finish.',
-      'Modernized a legacy PHP / AngularJS dealer management system into a decoupled NestJS, TypeScript and React architecture.',
-      'Built RESTful APIs, custom middleware, JWT-based RBAC authentication and scheduled jobs with NestJS and TypeORM on MariaDB / MySQL.',
-      'Integrated third-party BMW dealer systems (WDMS) through REST APIs, with asynchronous queue processing and scheduled data synchronization.',
-      'Ran deployments on Rocky Linux with PM2 behind an Apache reverse proxy, keeping staging and production separate; added Prometheus metrics and Grafana dashboards for API latency, throughput and error rates.',
-      'Led production incident response and root cause analysis using application logs, database audit logs and MySQL binlog forensics.',
-      'Carried out production-safe database work — EXPLAIN analysis, index tuning, collation alignment and batched execution — without service disruption.',
-      'Wrote bilingual (Vietnamese – English) technical reports on impact, root causes and fixes for Korean stakeholders and management.',
-      'Worked with Korean product teams to turn automotive workflows — car sales, trade-ins and leasing — into backend APIs and user interfaces.',
+    focus: 'CRM, accounting and retail platforms for car dealers in Korea: Kolon Mobility Group, BMW Dongsung and National Motors.',
+    years: [
+      {
+        year: '2024',
+        title: 'Keeping live systems running',
+        body: 'Maintained and extended PHP and AngularJS systems for dealer accounting and CRM: tax invoices, corporate cards, expenses and approvals. Built automatic purchase pricing for Kolon.',
+        fact: '129 commits to the accounting system that year, the most of nine contributors',
+      },
+      {
+        year: '2025',
+        title: 'Moving to new products',
+        body: 'Worked across the new CRM, the used-car website and the rental system, then set up the backend of an analytics tool and started on the Dongsung renewal.',
+        fact: '949 commits on main across four repositories',
+      },
+      {
+        year: '2026',
+        title: 'Owning modules end to end',
+        body: 'Built sign-in, customers, permissions, approvals and accounting for the Dongsung renewal, connected it to the manufacturer’s system, and supported it in production.',
+        fact: '977 commits on main, backend and frontend together',
+      },
     ],
-    technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express.js', 'React', 'Next.js', 'MariaDB / MySQL', 'TypeORM', 'Rocky Linux', 'PM2', 'Prometheus', 'Grafana'],
+    responsibilities: [
+      'Investigate production issues through application logs, database audit logs and the MySQL binlog, and report the cause in Vietnamese and English.',
+      'Change live data safely: check with EXPLAIN first, run in batches, verify afterwards.',
+      'Deploy to Rocky Linux with PM2 behind Apache, with staging and production kept apart.',
+      'Work directly with Korean product teams to turn dealer workflows into APIs and screens.',
+    ],
+    technologies: ['Node.js', 'TypeScript', 'NestJS', 'Express.js', 'React', 'Next.js', 'MariaDB / MySQL', 'TypeORM', 'PHP CodeIgniter', 'Rocky Linux', 'PM2'],
   },
 ];
 

@@ -4,6 +4,27 @@
   padding-block: var(--section-space);
 }
 
+.brief {
+  display: grid;
+  gap: 2.5rem var(--gutter);
+  margin-bottom: var(--section-space);
+
+  @include from(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  dt {
+    @include display;
+    font-size: var(--text-lg);
+    margin-bottom: 0.75rem;
+  }
+
+  dd {
+    max-width: 48ch;
+    color: var(--color-text-secondary);
+  }
+}
+
 .blocks {
   display: grid;
   gap: clamp(3rem, 2rem + 3vw, 5rem);
@@ -24,14 +45,6 @@
   padding-top: 0.35rem;
 }
 
-.highlights {
-  display: grid;
-  gap: 0.25rem;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.15;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -41,8 +54,7 @@
 .items {
   display: grid;
   gap: 1rem;
-  font-size: var(--text-md);
-  max-width: 56ch;
+  max-width: 62ch;
 
   li {
     padding-top: 1rem;

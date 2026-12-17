@@ -44,7 +44,7 @@ export function Hero() {
                 </Fragment>
               ))}
             </h1>
-            <a href="#statement" className={styles.cue} data-hero-fade>
+            <a href="#results" className={styles.cue} data-hero-fade>
               <span className={styles.cueLine} aria-hidden="true" />
               Scroll
             </a>

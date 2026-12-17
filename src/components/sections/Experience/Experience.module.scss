@@ -25,14 +25,14 @@
   @include hairline(bottom);
 
   @include from(desktop) {
-    grid-template-columns: 1fr 1.25fr 1.75fr;
-    column-gap: var(--gutter);
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem var(--gutter);
   }
 }
 
 .educationEntry {
   @include from(desktop) {
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: 1fr 2fr;
   }
 }
 
@@ -69,12 +69,63 @@
 
 .focus {
   color: var(--color-text-secondary);
-  font-size: var(--text-sm);
+  max-width: 60ch;
+}
+
+.years,
+.details {
+  @include from(desktop) {
+    grid-column: 2;
+  }
+}
+
+.year {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.75rem;
+  @include hairline(top);
+
+  @include from(tablet) {
+    grid-template-columns: 8rem 1fr;
+  }
+}
+
+.yearLabel {
+  @include display;
+  font-size: var(--text-xl);
+  color: var(--color-accent);
+}
+
+.yearBody {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 60ch;
+}
+
+.yearTitle {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.yearBody p:not(.fact) {
+  color: var(--color-text-secondary);
+}
+
+.fact {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+}
+
+.detailsTitle {
+  @include label;
 }
 
 .details {
   display: grid;
-  gap: 1.75rem;
+  gap: 1.5rem;
+  padding-top: 1.75rem;
+  @include hairline(top);
 }
 
 .responsibilities {

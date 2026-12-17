@@ -6,18 +6,14 @@ import styles from './ProjectCard.module.scss';
 
 interface ProjectCardProps {
   project: Project;
-  priority?: boolean;
 }
 
-export function ProjectCard({ project, priority }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className={styles.card} data-hover-scope data-cursor="view">
       <ProjectVisual
         project={project}
-        priority={priority}
-        parallax="unpinned"
         className={styles.visual}
-        sizes="(min-width: 1200px) 45vw, (min-width: 768px) 50vw, 100vw"
       />
 
       <div className={styles.body}>

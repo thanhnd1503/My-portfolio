@@ -55,27 +55,6 @@ export function WorksShowcase({ className, children }: WorksShowcaseProps) {
           },
         });
 
-        // Images drift against the travel direction (parallax inside the pinned track).
-        track.querySelectorAll<HTMLElement>('[data-works-slide]').forEach((slide) => {
-          const media = slide.querySelector<HTMLElement>('[data-parallax-media]');
-          if (!media) return;
-          gsap.fromTo(
-            media,
-            { xPercent: -5, scale: 1.12 },
-            {
-              xPercent: 5,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: slide,
-                containerAnimation: tween,
-                start: 'left right',
-                end: 'right left',
-                scrub: true,
-              },
-            },
-          );
-        });
-
         // Keyboard users: tabbing to a card scrolls the page to where it is visible.
         const onFocusIn = (event: FocusEvent) => {
           const st = tween.scrollTrigger;

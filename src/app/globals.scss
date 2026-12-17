@@ -12,6 +12,11 @@
   --color-line: rgb(242 240 235 / 0.1);
   --color-line-strong: rgb(242 240 235 / 0.22);
 
+  // Families (self-hosted, imported in layout.tsx)
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
   // Type scale (fluid)
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;

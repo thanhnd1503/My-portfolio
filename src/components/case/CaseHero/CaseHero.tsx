@@ -57,7 +57,7 @@ export function CaseHero({ project }: { project: Project }) {
 
       <Container>
         <div data-intro-cover>
-          <ProjectVisual project={project} priority sizes="100vw" className={styles.cover} />
+          <ProjectVisual project={project} className={styles.cover} />
         </div>
       </Container>
     </CaseIntro>

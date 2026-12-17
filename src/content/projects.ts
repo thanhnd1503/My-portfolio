@@ -1,286 +1,273 @@
 import type { Project } from '@/types/content';
 
 /**
- * Project images live in public/projects/<slug>/ as pre-optimised WebP files
- * (served as-is). UI screenshots use `fit: 'contain'` so they are shown whole,
- * and all client data in them is blurred before export.
- */
-
-/**
- * Source of truth: the owner's resume (Nov 2026). Only resume facts are used;
- * the resume gives no per-project dates, so `period` is null and the client is
- * shown instead.
- * TODO(owner): add per-project dates if wanted.
+ * Sources: the owner's resume (Nov 2026), work reports 2024–2026 and Git.
+ * Rules for editing:
+ *  - Only describe work that was done; say so when it has not shipped yet.
+ *  - No client screenshots, customer data, internal URLs, interface codes or
+ *    open security issues. Illustrations are original schematics.
  */
 export const projects: readonly Project[] = [
   {
-    slug: 'kmg-automotive-ecosystem',
-    index: '01',
-    title: 'KMG Automotive Ecosystem',
-    period: null,
-    client: 'Kolon Mobility Group',
-    context: 'professional',
-    summary:
-      'Kolon Mobility Group’s certified used-car e-commerce platform and its connected trade-in, rent and CRM modules, built with NestJS, Express.js, Next.js and MariaDB.',
-    role: 'Full-Stack / Backend Engineer',
-    stack: ['NestJS', 'Express.js', 'Next.js (App Router)', 'MariaDB'],
-    highlights: ['E-commerce', 'Trade-in', 'Rent', 'CRM'],
-    sections: [
-      {
-        title: 'Platforms',
-        items: [
-          'Co-developed the E-commerce platform for certified used cars — vehicle listings, vehicle detail pages and photo galleries — alongside the Trade-in (used-car purchase), Rent and CRM modules, using NestJS, Express.js, Next.js (App Router) and MariaDB.',
-        ],
-      },
-      {
-        title: 'Collaboration',
-        items: [
-          'Worked closely with Korean product teams to turn automotive workflows — end-to-end car sales, trade-ins and leasing — into backend APIs and user interfaces.',
-        ],
-      },
-    ],
-    cover: {
-      src: '/projects/kmg-automotive-ecosystem/cover.webp',
-      alt: 'Kolon certified used-car e-commerce site: vehicle listing cards and promotion banners; listing data blurred',
-      width: 1904,
-      height: 955,
-      fit: 'contain',
-    },
-    architecture: {
-      intro: 'One ecosystem led by the used-car e-commerce platform, with several products sharing a common stack.',
-      layers: [
-        { id: 'products', title: 'Products', items: ['E-commerce', 'Trade-in', 'Rent', 'CRM'] },
-        { id: 'interface', title: 'Interface', items: ['Next.js (App Router)'] },
-        { id: 'application', title: 'Application & APIs', items: ['NestJS', 'Express.js'] },
-        { id: 'data', title: 'Data', items: ['MariaDB'] },
-      ],
-      migration: null,
-      disclaimer: 'Simplified overview grouped by layer — not a complete system diagram.',
-    },
-    // Real screenshots, shown whole (fit: 'contain'); all data is blurred — only the UI is visible.
-    gallery: [
-      {
-        image: {
-          src: '/projects/kmg-automotive-ecosystem/product-detail.webp',
-          alt: 'Vehicle detail page of the used-car e-commerce site: photo gallery, inspection summary and price panel; vehicle data blurred',
-          width: 1899,
-          height: 959,
-          fit: 'contain',
-        },
-        caption: 'E-commerce — vehicle detail page with photo gallery, history summary and purchase panel. Data blurred.',
-        layout: 'wide',
-      },
-      {
-        image: {
-          src: '/projects/kmg-automotive-ecosystem/photo-viewer.webp',
-          alt: 'Full-screen vehicle photo viewer with thumbnail strip; licence plates blurred',
-          width: 1911,
-          height: 959,
-          fit: 'contain',
-        },
-        caption: 'E-commerce — full-screen vehicle photo viewer. Licence plates blurred.',
-        layout: 'wide',
-      },
-      {
-        image: {
-          src: '/projects/kmg-automotive-ecosystem/settlement.webp',
-          alt: 'Back-office vehicle settlement screen: contract list with payment details panel; all data blurred',
-          width: 1917,
-          height: 946,
-          fit: 'contain',
-        },
-        caption: 'Back office — vehicle settlement and payment tracking. All data blurred.',
-        layout: 'wide',
-      },
-    ],
-    url: null,
-  },
-  {
-    slug: 'bmw-national-motors-crm',
-    index: '02',
-    title: 'BMW Dongsung & National Motors CRM',
-    period: null,
-    client: 'BMW Dongsung · National Motors',
-    context: 'professional',
-    summary:
-      'Enterprise CRM for automotive dealers — customers, car sales, contracts and financial accounting — integrated with BMW dealer systems.',
-    role: 'Full-Stack / Backend Engineer',
-    stack: ['RESTful APIs', 'WDMS integration', 'Async queues', 'Scheduled jobs', 'RBAC', 'MySQL'],
-    highlights: ['CRM modules', 'Third-party integration', 'Incident response & RCA', 'Production-safe data work'],
-    sections: [
-      {
-        title: 'CRM modules',
-        items: [
-          'Maintained and extended CRM modules for customer management, car sales, contracts, financial accounting and multi-tier branch / team data scoping (RBAC).',
-        ],
-      },
-      {
-        title: 'Integration',
-        items: [
-          'Integrated third-party BMW dealer management systems (WDMS) via REST APIs, with asynchronous queue processing and scheduled jobs for data synchronization and automated compliance handling.',
-        ],
-      },
-      {
-        title: 'Incident response',
-        items: [
-          'Led production incident response and root cause analysis, investigating data discrepancies with Linux application logs, database audit logs and MySQL binlog forensics.',
-          'Wrote bilingual (Vietnamese – English) reports on impact, root causes and fixes for Korean stakeholders and management.',
-        ],
-      },
-      {
-        title: 'Database operations',
-        items: [
-          'Ran production-safe database operations: optimized SQL with EXPLAIN analysis, index tuning, collation alignment and batched execution to verify data integrity without service disruption.',
-        ],
-      },
-    ],
-    cover: {
-      src: '/projects/bmw-national-motors-crm/cover.webp',
-      alt: 'National Motors sales CRM: completed quotes and orders list; all data blurred',
-      width: 1911,
-      height: 956,
-      fit: 'contain',
-    },
-    architecture: {
-      intro: 'The parts of the CRM I work on, grouped by concern.',
-      layers: [
-        { id: 'domain', title: 'Business domains', items: ['Customer management', 'Car sales', 'Contracts', 'Financial accounting'] },
-        { id: 'access', title: 'Access control', items: ['RBAC', 'Branch / team data scoping'] },
-        { id: 'integration', title: 'Integration', items: ['BMW WDMS (REST)', 'Async queue processing', 'Scheduled sync jobs'] },
-        { id: 'data', title: 'Data', items: ['MySQL', 'EXPLAIN & index tuning', 'Batched execution'] },
-        { id: 'operations', title: 'Operations', items: ['Application logs', 'DB audit logs', 'Binlog forensics', 'Root cause analysis'] },
-      ],
-      migration: null,
-      disclaimer: 'Simplified overview grouped by concern — not a complete system diagram.',
-    },
-    // Real screenshots, shown whole (fit: 'contain'); all data is blurred — only the UI is visible.
-    gallery: [
-      {
-        image: {
-          src: '/projects/bmw-national-motors-crm/order-detail.webp',
-          alt: 'CRM order detail: sales and pricing fields, customer panel, workflow actions and assigned rep; all data blurred',
-          width: 1918,
-          height: 952,
-          fit: 'contain',
-        },
-        caption: 'Order detail — pricing, customer information, approval and contract actions. All data blurred.',
-        layout: 'wide',
-      },
-      {
-        image: {
-          src: '/projects/bmw-national-motors-crm/permission.webp',
-          alt: 'CRM permission settings: per-team workflow permissions and change log; names and dates blurred',
-          width: 1920,
-          height: 955,
-          fit: 'contain',
-        },
-        caption: 'Permission settings — workflow permissions per team, with an audit log of changes. Names blurred.',
-        layout: 'wide',
-      },
-    ],
-    url: null,
-  },
-  {
     slug: 'bmw-dongsung-dms',
-    index: '03',
-    title: 'BMW Dongsung DMS Renewal',
-    period: null,
+    index: '01',
+    title: 'Dealer management renewal',
+    period: { start: 'Aug 2025', end: 'present' },
     client: 'BMW Dongsung',
     context: 'professional',
     summary:
-      'Renewal of a dealer management system: a legacy PHP / AngularJS monolith rebuilt as a decoupled NestJS, TypeScript and React platform.',
+      'Replacing a PHP and AngularJS dealer system with NestJS and React, while staying connected to the manufacturer and to company approvals.',
     role: 'Full-Stack / Backend Engineer',
-    stack: [
-      'NestJS',
-      'TypeScript',
-      'React (Ant Design)',
-      'TypeORM',
-      'MariaDB / MySQL',
-      'JWT · RBAC',
-      'Rocky Linux',
-      'PM2',
-      'Apache',
-      'Prometheus',
-      'Grafana',
-    ],
-    highlights: ['Legacy modernization', 'API & access control', 'Deployment & operations', 'Observability'],
+    stack: ['NestJS', 'TypeScript', 'TypeORM', 'MariaDB / MySQL', 'React', 'Ant Design', 'Rocky Linux', 'PM2'],
+    highlights: ['Accounting', 'Approvals', 'Integration'],
+    diagram: 'renewal',
+    brief: {
+      problem:
+        'A dealer group sold cars, tracked stock and closed its books on an ageing system. Its replacement had to exchange data with the manufacturer’s dealer system and the company’s approval tool from the start.',
+      contribution:
+        'I built several core modules on both the backend and the frontend: sign-in, customers, permissions, approvals and accounting. I also built the interfaces that receive customer and stock data.',
+      outcome:
+        'The system went into live use in 2026. In May I cut the customer list from 7 seconds to 1, and the new-car sales list from 10 seconds to about 1.',
+    },
     sections: [
       {
-        title: 'Modernization',
+        title: 'Accounts & access',
         items: [
-          'Modernized the legacy monolithic platform (PHP / AngularJS) into a decoupled architecture using NestJS, TypeScript and React (Ant Design).',
+          'One active session per account, with refresh tokens that rotate.',
+          'Single sign-on from the company groupware and the old CRM, plus one-time codes.',
+          'Create, read, update and delete rights per menu, and data visibility by department.',
         ],
       },
       {
-        title: 'Backend',
+        title: 'Accounting',
         items: [
-          'Built RESTful APIs, custom middleware, JWT-based RBAC authentication and automated cron jobs with NestJS and TypeORM on MariaDB / MySQL.',
+          'Reconciliation, real-time income, bank payouts and card cancellation, first for new cars and then for used cars.',
         ],
       },
       {
-        title: 'Operations',
+        title: 'Approvals',
         items: [
-          'Managed deployments and stability on Rocky Linux using PM2 (with pm2-logrotate) behind an Apache reverse proxy, with strict separation between staging and production.',
+          'Sends documents to the approval tool and applies the result: approved, rejected or cancelled.',
+          'Locks a contract while its approval is pending and blocks duplicate requests.',
         ],
       },
       {
-        title: 'Observability & security',
+        title: 'Manufacturer integration',
         items: [
-          'Integrated Prometheus metrics into the NestJS services and built Grafana dashboards for API latency, throughput and error rates.',
-          'Restricted sensitive endpoints by IP.',
+          'Receives customer and new-car stock updates, with separate handling for each customer type.',
+          'Admin endpoints to look up what was sent and read the request logs, instead of searching the server by hand.',
         ],
       },
     ],
-    cover: {
-      src: '/projects/bmw-dongsung-dms/cover.webp',
-      alt: 'BMW Dongsung DMS stock management screen with the automatic allocation confirmation dialog open; all data blurred',
-      width: 1918,
-      height: 948,
-      fit: 'contain',
-    },
+    decisions: [
+      {
+        id: 'snapshot',
+        title: 'Having the totals ready before anyone asks',
+        status: 'shipped',
+        context:
+          'The payment list added up deposits, card payments, withdrawals and adjustments for every contract, each time someone opened it.',
+        steps: [
+          'Store the totals for each contract in a snapshot table.',
+          'When a payment or contract changes, put only that contract in a queue.',
+          'A short job runs every few seconds and rebuilds the contracts in the queue.',
+          'The list reads finished totals instead of calculating them.',
+        ],
+        tradeoff:
+          'A total can be a few seconds old, and every new kind of payment has to remember to queue its contract. For a screen opened all day, that was a fair price.',
+      },
+      {
+        id: 'card-transfer',
+        title: 'Moving a card payment from one contract to another',
+        status: 'in development',
+        context:
+          'The move has to be approved first. While it waits, the card could be cancelled, or another contract could try to claim it.',
+        steps: [
+          'Lock the receiving contract’s row, so saving, requesting and completing cannot overlap.',
+          'Give each saved draft a key. If someone edited it since, the request is refused.',
+          'Let the database reject a second pending request for the same card.',
+          'Check every card again when approval arrives, and skip any that no longer qualify.',
+          'Apply a repeated approval message only once.',
+          'Notify the manufacturer’s system after the database commit, not during it.',
+        ],
+        tradeoff:
+          'If the outside system is down, the contract is right but the document is late. It is logged and can be sent again.',
+      },
+    ],
     architecture: {
-      intro:
-        'The renewed platform, grouped by layer. It replaces a legacy PHP / AngularJS monolith with decoupled NestJS services and a React interface.',
+      intro: 'The parts I work with, grouped by layer.',
       layers: [
         { id: 'interface', title: 'Interface', items: ['React', 'Ant Design'] },
-        { id: 'application', title: 'Application & APIs', items: ['NestJS', 'TypeScript', 'RESTful APIs', 'Custom middleware', 'Cron jobs'] },
-        { id: 'access', title: 'Identity & access', items: ['JWT authentication', 'RBAC', 'IP-restricted endpoints'] },
-        { id: 'data', title: 'Data', items: ['TypeORM', 'MariaDB / MySQL'] },
-        { id: 'runtime', title: 'Runtime & delivery', items: ['Rocky Linux', 'PM2 + pm2-logrotate', 'Apache reverse proxy', 'Staging / production separation'] },
-        { id: 'observability', title: 'Observability', items: ['Prometheus metrics', 'Grafana dashboards', 'Latency · throughput · error rates'] },
+        { id: 'application', title: 'Application', items: ['NestJS', 'REST APIs', 'Scheduled jobs'] },
+        { id: 'access', title: 'Access', items: ['JWT', 'Single sign-on', 'One-time codes', 'Role-based rights'] },
+        { id: 'data', title: 'Data', items: ['TypeORM', 'MariaDB / MySQL', 'Snapshot tables'] },
+        { id: 'runtime', title: 'Runtime', items: ['Rocky Linux', 'PM2', 'Apache', 'Separate staging'] },
       ],
       migration: {
         from: ['PHP', 'AngularJS'],
         to: ['NestJS', 'TypeScript', 'React'],
-        description: 'A legacy monolith rebuilt as a decoupled backend and frontend.',
+        description: 'One legacy application, rebuilt as a separate backend and frontend.',
       },
-      disclaimer: 'Simplified overview grouped by layer — not a complete system diagram.',
+      disclaimer: 'Simplified overview, not a complete system diagram.',
     },
-    // Real screenshots, shown whole (fit: 'contain'); all data is blurred — only the UI is visible.
-    gallery: [
+    url: null,
+  },
+  {
+    slug: 'kmg-automotive-ecosystem',
+    index: '02',
+    title: 'Used-car retail platform',
+    period: { start: 'May 2024', end: 'Dec 2025' },
+    client: 'Kolon Mobility Group',
+    context: 'professional',
+    summary:
+      'A certified used-car website, the CRM behind it and a rental system, all working from the same customers and cars.',
+    role: 'Full-Stack / Backend Engineer',
+    stack: ['NestJS', 'Express.js', 'TypeScript', 'MariaDB', 'Next.js', 'React', 'Ant Design'],
+    highlights: ['Website', 'CRM', 'Rental'],
+    diagram: 'commerce',
+    brief: {
+      problem:
+        'Buying, selling, trading in and renting a car ran through separate products that had to agree on the same customer and the same car.',
+      contribution:
+        'I worked across all three products, mostly on the website and the CRM: purchase and sell flows, sign-up, vehicle, stock and sales screens, settings, and the pricing service.',
+      outcome:
+        'In 2025 I was the second most active contributor to the website frontend and the third on the CRM frontend, counted by commits on main.',
+    },
+    sections: [
       {
-        image: {
-          src: '/projects/bmw-dongsung-dms/dashboard.webp',
-          alt: 'BMW Dongsung DMS sales dashboard with monthly targets, contracts and deliveries by branch; all figures blurred',
-          width: 1922,
-          height: 948,
-          fit: 'contain',
-        },
-        caption: 'Sales dashboard — monthly targets, contracts and deliveries by branch. All data blurred.',
-        layout: 'wide',
+        title: 'Website',
+        items: [
+          'Buy-my-car and sell-my-car flows, including contract, deposit and payment steps.',
+          'Sign-up and sign-in for private customers, auction companies and exporters.',
+          'Protection against several payments being created when a button is pressed repeatedly.',
+        ],
       },
       {
-        image: {
-          src: '/projects/bmw-dongsung-dms/rbac.webp',
-          alt: 'BMW Dongsung DMS permission screen: user groups and per-menu create, read, update and delete permissions; group and user names blurred',
-          width: 1909,
-          height: 952,
-          fit: 'contain',
-        },
-        caption: 'Role-based access control — CRUD permissions per menu, assigned to user groups. Group and user names blurred.',
-        layout: 'wide',
+        title: 'CRM',
+        items: [
+          'Purchase, stock, sales and partner screens, with vehicle history, inspection, repairs and market price.',
+          'Search across the whole system, and settings for tax, interest rates and contracts.',
+        ],
+      },
+      {
+        title: 'Rental',
+        items: [
+          'Contract list and customer pages with credit-check status and quote expiry.',
+          'Customer details and marketing consent kept in step across all three products.',
+        ],
+      },
+      {
+        title: 'Privacy',
+        items: ['Masked customer details in the CRM and rental system, and limited each account to its own orders.'],
       },
     ],
+    decisions: [
+      {
+        id: 'pricing-twice',
+        title: 'The same feature, built twice',
+        status: 'shipped',
+        context:
+          'Automatic purchase pricing looks up a car in a set of rate tables and works out what to pay for it. I built it in PHP in 2024 and again in NestJS in 2025.',
+        steps: [
+          '2024: about ten near-identical functions, one per rate table. It worked, and any change meant ten edits.',
+          '2025: validated input, a repository layer, and a transaction around saves that touch several tables.',
+          'Today I would go further: one generic module for all the rate tables, since only the columns differ.',
+        ],
+        tradeoff:
+          'The first version worked but was expensive to change. Rebuilding it showed me which parts really were different and which were only copied.',
+      },
+    ],
+    architecture: {
+      intro: 'Three products on a shared stack.',
+      layers: [
+        { id: 'products', title: 'Products', items: ['Website', 'CRM', 'Rental', 'Trade-in'] },
+        { id: 'interface', title: 'Interface', items: ['Next.js', 'React', 'Ant Design'] },
+        { id: 'application', title: 'Application', items: ['NestJS', 'Express.js'] },
+        { id: 'data', title: 'Data', items: ['MariaDB', 'TypeORM'] },
+      ],
+      migration: null,
+      disclaimer: 'Simplified overview, not a complete system diagram.',
+    },
+    url: null,
+  },
+  {
+    slug: 'bmw-national-motors-crm',
+    index: '03',
+    title: 'Dealer accounting & CRM',
+    period: { start: 'Jan 2024', end: 'present' },
+    client: 'BMW Dongsung · National Motors',
+    context: 'professional',
+    summary:
+      'Long-running PHP systems that dealers depend on every day: tax invoices, company cards, expenses, contracts and approvals.',
+    role: 'Full-Stack / Backend Engineer',
+    stack: ['PHP', 'CodeIgniter', 'AngularJS', 'MySQL'],
+    highlights: ['Accounting', 'Approvals', 'Support'],
+    diagram: 'accounting',
+    brief: {
+      problem:
+        'The accounting system and CRM were already in daily use, with years of rules in the code and little room for mistakes in the data.',
+      contribution:
+        'I added features, fixed approval and export problems, and handled support: restoring data, resending documents and explaining why a figure was wrong.',
+      outcome:
+        'In 2024 I made the most commits of the nine people on the accounting system. I still support these systems while their replacement is being built.',
+    },
+    sections: [
+      {
+        title: 'Accounting',
+        items: [
+          'Tax invoices, company cards, personal expenses, cash and transfer slips: new columns, filters, attachments and exports.',
+          'A menu for managing outgoing payments.',
+        ],
+      },
+      {
+        title: 'Approvals',
+        items: [
+          'Fixed documents that were approved but still shown as in progress.',
+          'Stopped purchase approvals without an assigned person, because they never reached the payment list.',
+        ],
+      },
+      {
+        title: 'Live data',
+        items: [
+          'Traced wrong figures through application logs, audit logs and the MySQL binlog.',
+          'Corrected data in batches and checked the result before closing the issue.',
+        ],
+      },
+    ],
+    decisions: [],
+    architecture: null,
+    url: null,
+  },
+  {
+    slug: 'analytics-backend',
+    index: '04',
+    title: 'Analytics backend',
+    period: { start: 'Oct 2025', end: 'Nov 2025' },
+    client: null,
+    context: 'professional',
+    summary: 'The backend of a tool that turns a database or an uploaded file into filtered datasets and charts.',
+    role: 'Backend Engineer',
+    stack: ['NestJS', 'TypeScript', 'TypeORM', 'PostgreSQL'],
+    highlights: ['Datasets', 'Charts', 'Permissions'],
+    diagram: 'analytics',
+    brief: {
+      problem: 'People build charts from their own data here, so the tool needs a safe way to connect sources, filter them and control who sees what.',
+      contribution:
+        'I set up the project and wrote its first modules: accounts, groups, menu permissions, data sources, datasets and the query behind each chart.',
+      outcome: 'The base was in place in about three weeks. I then moved to the dealer management renewal, and the team carried on.',
+    },
+    sections: [
+      {
+        title: 'Datasets',
+        items: [
+          'Read from a connected database or an uploaded file.',
+          'Filters for numbers, text and empty values, combined across several columns.',
+        ],
+      },
+      { title: 'Charts', items: ['Data for pie, doughnut, bar, line and heatmap charts, with grouping and sorting.'] },
+      { title: 'Access', items: ['Users, groups and rights per menu.'] },
+    ],
+    decisions: [],
+    architecture: null,
     url: null,
   },
 ];
