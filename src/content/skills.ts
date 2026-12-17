@@ -5,10 +5,25 @@ import type { SkillCategory } from '@/types/content';
  * `professional` is set where the resume's experience section shows the
  * technology in use, where the repositories show it, or where the owner
  * confirmed it (Git, Claude Code).
- * Items left as `null` are listed under “Also”; AngularJS, PostgreSQL and
+ * `personal` is the investment research project (Oct 2026); `learning` follows
+ * the owner's learning plan (Dec 2026). Items left as `null` are listed under “Also”; AngularJS, PostgreSQL and
  * Prometheus & Grafana are intentionally left there (owner's choice).
  */
 export const skillCategories: readonly SkillCategory[] = [
+  {
+    id: 'ai',
+    title: 'AI Engineering',
+    summary: 'Putting language models behind code that checks them.',
+    skills: [
+      { name: 'Claude Code', context: 'professional' },
+      { name: 'Multi-agent workflows', context: 'personal' },
+      { name: 'LLM integration (Ollama, Anthropic SDK)', context: 'personal' },
+      { name: 'Structured output', context: 'personal' },
+      { name: 'Output validation & guardrails', context: 'personal' },
+      { name: 'Prompt versioning & evaluation', context: 'personal' },
+      { name: 'Python', context: 'learning' },
+    ],
+  },
   {
     id: 'languages',
     title: 'Languages & Runtimes',
@@ -45,7 +60,7 @@ export const skillCategories: readonly SkillCategory[] = [
       { name: 'TypeORM', context: 'professional' },
       { name: 'Redis', context: null },
       { name: 'Elasticsearch', context: null },
-      { name: 'Drizzle ORM', context: null },
+      { name: 'Drizzle ORM', context: 'personal' },
       { name: 'PostgreSQL', context: null },
     ],
   },
@@ -69,21 +84,20 @@ export const skillCategories: readonly SkillCategory[] = [
       { name: 'PM2', context: 'professional' },
       { name: 'Apache (Reverse Proxy)', context: 'professional' },
       { name: 'Git', context: 'professional' },
-      { name: 'Docker', context: null },
+      { name: 'Docker', context: 'personal' },
       { name: 'Nginx', context: null },
       { name: 'Prometheus & Grafana', context: null },
     ],
   },
   {
     id: 'operations',
-    title: 'Operations & AI Tools',
+    title: 'Operations',
     summary: 'Investigating incidents and changing live data safely.',
     skills: [
       { name: 'Root Cause Analysis', context: 'professional' },
       { name: 'DB Audit Logs', context: 'professional' },
       { name: 'EXPLAIN Query Tuning', context: 'professional' },
       { name: 'Production Troubleshooting', context: 'professional' },
-      { name: 'Claude Code (AI Ops)', context: 'professional' },
     ],
   },
 ];

@@ -66,7 +66,7 @@ Profile, experience, skills, projects, education and languages were updated from
 
 ## Phase 5 — Evidence-led rebuild (Dec 2026)
 
-- New sections: Results and Incidents; Experience is told by year
-- Case pages lead with problem, contribution and outcome, then design decisions and trade-offs
+- New Problem solving section; Experience is told by year
+- Case pages lead with problem, contribution and outcome, then load times, design decisions and trade-offs
 - Client screenshots removed; illustrations are SVG schematics
 - Fonts self-hosted, so the build does not depend on Google Fonts

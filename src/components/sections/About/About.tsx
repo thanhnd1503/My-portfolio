@@ -10,7 +10,7 @@ export function About() {
       <Container className={styles.layout}>
         <div className={styles.intro}>
           <p className={styles.label}>
-            <span className={styles.index}>06</span> About
+            <span className={styles.index}>05</span> About
           </p>
           <SplitReveal as="h2" id="about-title" className={styles.heading}>
             {about.heading}
@@ -48,10 +48,10 @@ export function About() {
             <h3 className={styles.asideTitle}>Direction</h3>
             <ol className={styles.path}>
               {profile.careerDirection.map((step, i) => (
-                <li key={step} className={styles.step} data-current={i === 0}>
+                <li key={step.title} className={styles.step} data-current={i === 0}>
                   <span className={styles.stepMarker} aria-hidden="true" />
-                  <span>{step}</span>
-                  {i === 0 ? <span className={styles.now}>Current focus</span> : null}
+                  <span>{step.title}</span>
+                  <span className={styles.note}>{step.note}</span>
                 </li>
               ))}
             </ol>

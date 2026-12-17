@@ -4,6 +4,13 @@ import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import styles from './Decisions.module.scss';
 
+/** Shipped work needs no label. */
+const STATUS_LABEL: Record<ProjectDecision['status'], string | null> = {
+  shipped: null,
+  'in development': 'In development, not live yet',
+  prototype: 'Working prototype',
+};
+
 interface DecisionsProps {
   items: readonly ProjectDecision[];
   index: string;
@@ -22,7 +29,7 @@ export function Decisions({ items, index }: DecisionsProps) {
               <h3 id={`decision-${item.id}`} className={styles.title}>
                 {item.title}
               </h3>
-              {item.status === 'in development' ? <p className={styles.status}>In development, not live yet</p> : null}
+              {STATUS_LABEL[item.status] ? <p className={styles.status}>{STATUS_LABEL[item.status]}</p> : null}
             </header>
 
             <div className={styles.body}>

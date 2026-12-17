@@ -47,11 +47,10 @@ All personal content lives in [`src/content/`](src/content). Presentation compon
 | File            | Contains                                             |
 | --------------- | ---------------------------------------------------- |
 | `profile.ts`    | Name, title, positioning, About narrative |
-| `results.ts`    | Measured before/after load times |
-| `incidents.ts`  | Production problems: symptom, cause, fix, lesson |
+| `problems.ts`   | Common problems, approach and techniques |
 | `skills.ts`     | Skill categories and how each skill has been used    |
 | `experience.ts` | Experience by year, and education |
-| `projects.ts`   | Projects: brief, scope, design decisions (drives `/work/[slug]`) |
+| `projects.ts`   | Projects: brief, scope, load times, design decisions (drives `/work/[slug]`) |
 | `contact.ts`    | Email and social links                               |
 | `navigation.ts` | Header navigation                                    |
 

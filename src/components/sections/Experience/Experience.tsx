@@ -10,7 +10,7 @@ export function Experience() {
   return (
     <section id="experience" className={styles.section} aria-labelledby="experience-title" data-section="experience">
       <Container>
-        <SectionHeader id="experience-title" index="05" label="Career" title="Three years, three kinds of work." />
+        <SectionHeader id="experience-title" index="04" label="Career" title="Three years, three kinds of work." />
 
         <h3 className={styles.groupTitle}>Professional experience</h3>
         <Reveal as="ol" className={styles.list} each>

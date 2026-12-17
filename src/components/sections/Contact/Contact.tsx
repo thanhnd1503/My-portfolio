@@ -14,7 +14,7 @@ export function Contact() {
     <footer id="contact" className={styles.footer} aria-labelledby="contact-title" data-section="contact">
       <Container className={styles.inner}>
         <p className={styles.label}>
-          <span className={styles.index}>07</span> Contact
+          <span className={styles.index}>06</span> Contact
         </p>
 
         <SplitReveal as="h2" id="contact-title" className={styles.heading}>

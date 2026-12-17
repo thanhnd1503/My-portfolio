@@ -1,28 +1,33 @@
 import type { CSSProperties } from 'react';
-import { results } from '@/content';
+import type { Result } from '@/types/content';
 import { Container } from '@/components/ui/Container/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 import styles from './Results.module.scss';
 
+interface ResultsProps {
+  items: readonly Result[];
+  index: string;
+}
+
 /** Before/after load times. All bars share one scale, so lengths compare across rows. */
-export function Results() {
-  const longest = Math.max(...results.map((result) => result.before));
+export function Results({ items, index }: ResultsProps) {
+  const longest = Math.max(...items.map((result) => result.before));
   const width = (seconds: number) => ({ '--w': `${(seconds / longest) * 100}%` }) as CSSProperties;
 
   return (
-    <section id="results" className={styles.section} aria-labelledby="results-title" data-section="results">
+    <section className={styles.section} aria-labelledby="results-title">
       <Container>
         <SectionHeader
           id="results-title"
-          index="01"
-          label="Results"
+          index={index}
+          label="Performance"
           title="Less waiting, same data."
-          intro="Four slow screens in a live dealer system, and how long each took to load before and after I worked on it."
+          intro="How long four slow screens took to load, before and after I worked on them."
         />
 
         <Reveal as="ul" className={styles.list} each>
-          {results.map((result) => {
+          {items.map((result) => {
             const about = result.approximate ? 'about ' : '';
             return (
               <li key={result.id} className={styles.row}>
@@ -52,8 +57,6 @@ export function Results() {
             );
           })}
         </Reveal>
-
-        <p className={styles.note}>Times noted in my work reports in May 2026, when each change was made.</p>
       </Container>
     </section>
   );

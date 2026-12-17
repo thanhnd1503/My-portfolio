@@ -61,6 +61,29 @@ const diagrams: Record<DiagramKind, { alt: string; art: ReactNode }> = {
       </>
     ),
   },
+  agents: {
+    alt: 'Schematic: company data feeds calculations done in code, which feed three agents. Their answers are checked; failed answers go back to the agents, and passed ones reach the report.',
+    art: (
+      <>
+        <Flow d="M170 225 H208" x={208} y={225} dir="right" />
+        <Flow d="M370 225 H428" x={428} y={225} dir="right" />
+        <Flow d="M395 225 V120 H428" x={428} y={120} dir="right" />
+        <Flow d="M395 225 V330 H428" x={428} y={330} dir="right" />
+        <Flow d="M590 120 H615 V210" x={638} y={210} dir="right" />
+        <Flow d="M590 225 H615" x={638} y={210} dir="right" />
+        <Flow d="M590 330 H615 V210 H638" x={638} y={210} dir="right" />
+        <Flow d="M700 180 V45 H510 V88" x={510} y={88} dir="down" />
+        <Flow d="M700 240 V298" x={700} y={298} dir="down" />
+        <Box x={40} y={195} w={130} label="Data" />
+        <Box x={210} y={195} w={160} label="Calculations" focus />
+        <Box x={430} y={90} w={160} label="Statements" />
+        <Box x={430} y={195} w={160} label="Valuation" />
+        <Box x={430} y={300} w={160} label="Risk" />
+        <Box x={640} y={180} w={120} label="Checks" focus />
+        <Box x={640} y={300} w={120} label="Report" />
+      </>
+    ),
+  },
   commerce: {
     alt: 'Schematic: the website, the CRM and the rental system all read and write the same customers and cars.',
     art: (

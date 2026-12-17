@@ -1,6 +1,7 @@
 import type { Period, Profile, ContactLink } from '@/types/content';
 
 export function formatPeriod(period: Period): string {
+  if (period.start === period.end) return period.start; // a single month
   const end = period.end === 'present' ? 'Present' : period.end;
   return `${period.start} – ${end}`;
 }

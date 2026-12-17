@@ -27,7 +27,7 @@ export function Hero() {
           <div className={styles.topline}>
             <p className={styles.label} data-hero-fade>
               <span className="visually-hidden">Career direction: </span>
-              {profile.careerDirection.join(' → ')}
+              {profile.careerDirection.map((step) => step.title).join(' → ')}
             </p>
             <p className={styles.label} data-hero-fade>
               {profile.location}
@@ -44,7 +44,7 @@ export function Hero() {
                 </Fragment>
               ))}
             </h1>
-            <a href="#results" className={styles.cue} data-hero-fade>
+            <a href="#work" className={styles.cue} data-hero-fade>
               <span className={styles.cueLine} aria-hidden="true" />
               Scroll
             </a>

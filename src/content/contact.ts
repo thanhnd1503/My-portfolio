@@ -5,7 +5,7 @@ import type { ContactContent } from '@/types/content';
  */
 export const contact: ContactContent = {
   heading: 'Let’s talk about what sits beneath the interface.',
-  body: 'Email is the quickest way to reach me. I am happy to walk through any project or incident on this page.',
+  body: 'Email is the quickest way to reach me. I am happy to walk through any project on this page.',
   links: [
     { kind: 'email', label: 'Email', value: 'thanhnd15032002@gmail.com', placeholder: '[EMAIL]' },
     { kind: 'github', label: 'GitHub', value: 'https://github.com/thanhnd1503', placeholder: '[GITHUB_URL]' },

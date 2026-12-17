@@ -28,12 +28,26 @@
 
 .skills {
   display: grid;
-  gap: 0.35rem;
-  max-width: 62ch;
-  font-size: var(--text-md);
+  gap: 0.6rem;
+  max-width: 68ch;
 }
 
-.also {
-  font-size: var(--text-base);
+.group {
+  display: grid;
+  gap: 0.1rem 1rem;
   color: var(--color-text-secondary);
+
+  @include from(tablet) {
+    grid-template-columns: 7rem 1fr;
+  }
+
+  [data-work] {
+    color: var(--color-text);
+  }
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-accent);
 }

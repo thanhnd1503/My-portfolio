@@ -1,9 +1,11 @@
 import type { Project } from '@/types/content';
 
 /**
- * Sources: the owner's resume (Nov 2026), work reports 2024–2026 and Git.
+ * Sources: the owner's resume (Nov 2026), work reports 2024–2026, Git, and
+ * the design notes of the owner's investment-ai repository.
  * Rules for editing:
  *  - Only describe work that was done; say so when it has not shipped yet.
+ *  - `results` come from the owner's work reports (May 2026); add measured figures only.
  *  - No client screenshots, customer data, internal URLs, interface codes or
  *    open security issues. Illustrations are original schematics.
  */
@@ -27,7 +29,7 @@ export const projects: readonly Project[] = [
       contribution:
         'I built several core modules on both the backend and the frontend: sign-in, customers, permissions, approvals and accounting. I also built the interfaces that receive customer and stock data.',
       outcome:
-        'The system went into live use in 2026. In May I cut the customer list from 7 seconds to 1, and the new-car sales list from 10 seconds to about 1.',
+        'The system went into live use in 2026, and I support it in production. Four slow screens now load in a third of the time or less.',
     },
     sections: [
       {
@@ -93,6 +95,37 @@ export const projects: readonly Project[] = [
           'If the outside system is down, the contract is right but the document is late. It is logged and can be sent again.',
       },
     ],
+    results: [
+      {
+        id: 'income',
+        title: 'Real-time income',
+        how: 'Applied the date filter inside each payment source, before the sources are combined.',
+        before: 35,
+        after: 10,
+      },
+      {
+        id: 'reconciliation',
+        title: 'Payment reconciliation',
+        how: 'Stored the totals per contract and rebuilt only the contracts that changed.',
+        before: 24,
+        after: 6,
+      },
+      {
+        id: 'sales',
+        title: 'New-car sales list',
+        how: 'Gave the row count its own query, which joins only the tables its filters need.',
+        before: 10,
+        after: 1,
+        approximate: true,
+      },
+      {
+        id: 'customers',
+        title: 'Customer list',
+        how: 'Replaced a “latest record” lookup on every row with one grouped join.',
+        before: 7,
+        after: 1,
+      },
+    ],
     architecture: {
       intro: 'The parts I work with, grouped by layer.',
       layers: [
@@ -112,8 +145,93 @@ export const projects: readonly Project[] = [
     url: null,
   },
   {
-    slug: 'kmg-automotive-ecosystem',
+    slug: 'investment-research-agents',
     index: '02',
+    title: 'Investment research agents',
+    period: { start: 'Oct 2026', end: 'Oct 2026' },
+    client: null,
+    context: 'personal',
+    summary:
+      'Three AI agents that study a listed company and explain its numbers, with code that checks their figures and sources.',
+    role: 'Solo project, built with Claude Code',
+    stack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Zod', 'Ollama', 'Anthropic SDK', 'Docker', 'Vitest'],
+    highlights: ['AI agents', 'Guardrails', 'Evaluation'],
+    diagram: 'agents',
+    brief: {
+      problem:
+        'Ask a language model about a company and you get fluent text with numbers you cannot trust. I wanted an analysis where every figure can be traced to its source.',
+      contribution:
+        'I set the architecture, the rules and the order of work, and directed Claude Code, which wrote most of the code under my review. The main choices are recorded in seven design notes.',
+      outcome:
+        'The agents run from start to finish on real company data. It is a working prototype: one run takes about 16 minutes on my computer’s CPU, and the small local model still makes mistakes.',
+    },
+    sections: [
+      {
+        title: 'Agents',
+        items: [
+          'One reads the financial statements, one compares valuations, and one argues against the first two.',
+          'Each agent declares its input, output format and prompt version. One shared runner does the rest.',
+        ],
+      },
+      {
+        title: 'Guardrails',
+        items: [
+          'Ratios and valuations are calculated in tested code. The model only explains them.',
+          'An agent can cite only sources it was given, so it cannot invent one.',
+          'Checks catch numbers that are not in the data, and sentences whose words contradict their own numbers.',
+        ],
+      },
+      {
+        title: 'Evaluation',
+        items: [
+          'Compared prompt versions by hand on the same three test cases. Wrong statements fell from about seven to one.',
+        ],
+      },
+      {
+        title: 'Models & data',
+        items: [
+          'Switches between a local model and a cloud model through configuration.',
+          'Uses only figures that had been published by the chosen date, so old analyses stay fair.',
+        ],
+      },
+    ],
+    decisions: [
+      {
+        id: 'checked-output',
+        title: 'Checking the model instead of trusting it',
+        status: 'prototype',
+        context: 'Better prompts helped, but a sentence could still say “fell” next to two numbers that rose.',
+        steps: [
+          'Give the model finished numbers and a list of source codes.',
+          'Require the reply in a fixed schema.',
+          'Reject unknown sources, new numbers and contradictions.',
+          'Send the list of errors back and allow two more attempts.',
+          'If it still fails, record the failure and skip the agents that depend on it.',
+        ],
+        tradeoff:
+          'The checks and retries raised the average time from 204 to 319 seconds per agent run. A wrong sentence with no number in it can still slip through, so a person has to read the result.',
+      },
+      {
+        id: 'own-orchestrator',
+        title: 'Writing a small orchestrator instead of adding a framework',
+        status: 'prototype',
+        context: 'I had planned to use LangGraph, but the agents only needed to run in order, with no loops.',
+        steps: [
+          'Work out the order from what each agent says it depends on.',
+          'Save every run and every agent’s result in PostgreSQL.',
+          'Mark unfinished runs as failed when the server restarts.',
+        ],
+        tradeoff:
+          'It is little code and easy to follow, but it supports one server only. More servers would need a job queue.',
+      },
+    ],
+    results: [],
+    architecture: null,
+    url: null,
+  },
+  {
+    slug: 'kmg-automotive-ecosystem',
+    index: '03',
     title: 'Used-car retail platform',
     period: { start: 'May 2024', end: 'Dec 2025' },
     client: 'Kolon Mobility Group',
@@ -176,6 +294,7 @@ export const projects: readonly Project[] = [
           'The first version worked but was expensive to change. Rebuilding it showed me which parts really were different and which were only copied.',
       },
     ],
+    results: [],
     architecture: {
       intro: 'Three products on a shared stack.',
       layers: [
@@ -191,7 +310,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: 'bmw-national-motors-crm',
-    index: '03',
+    index: '04',
     title: 'Dealer accounting & CRM',
     period: { start: 'Jan 2024', end: 'present' },
     client: 'BMW Dongsung · National Motors',
@@ -234,12 +353,13 @@ export const projects: readonly Project[] = [
       },
     ],
     decisions: [],
+    results: [],
     architecture: null,
     url: null,
   },
   {
     slug: 'analytics-backend',
-    index: '04',
+    index: '05',
     title: 'Analytics backend',
     period: { start: 'Oct 2025', end: 'Nov 2025' },
     client: null,
@@ -267,6 +387,7 @@ export const projects: readonly Project[] = [
       { title: 'Access', items: ['Users, groups and rights per menu.'] },
     ],
     decisions: [],
+    results: [],
     architecture: null,
     url: null,
   },

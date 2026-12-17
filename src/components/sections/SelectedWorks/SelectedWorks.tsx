@@ -12,10 +12,10 @@ export function SelectedWorks() {
       <Container>
         <SectionHeader
           id="work-title"
-          index="02"
+          index="01"
           label="Selected Works"
-          title="Four systems, and my part in each."
-          intro="Team products built at Hanbiro VN. The drawings are simplified schematics, not client screens."
+          title="Five systems, and my part in each."
+          intro="Four team products from Hanbiro VN and one AI project of my own. The drawings are simplified schematics, not client screens."
         />
       </Container>
 

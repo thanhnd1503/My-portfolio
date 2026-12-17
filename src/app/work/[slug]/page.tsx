@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { canonicalFor, getAdjacentProjects, getProjectBySlug, ogImage, projects } from '@/content';
 import { CaseHero } from '@/components/case/CaseHero/CaseHero';
 import { CaseOverview } from '@/components/case/CaseOverview/CaseOverview';
+import { Results } from '@/components/case/Results/Results';
 import { ArchitectureShowcase } from '@/components/case/Architecture/ArchitectureShowcase';
 import { Decisions } from '@/components/case/Decisions/Decisions';
 import { ProjectPager } from '@/components/case/ProjectPager/ProjectPager';
@@ -59,6 +60,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <main id="main">
         <CaseHero project={project} />
         <CaseOverview project={project} index={nextIndex()} />
+        {project.results.length > 0 ? <Results items={project.results} index={nextIndex()} /> : null}
         {project.decisions.length > 0 ? <Decisions items={project.decisions} index={nextIndex()} /> : null}
         {project.architecture ? <ArchitectureShowcase architecture={project.architecture} index={nextIndex()} /> : null}
         {adjacent ? <ProjectPager previous={adjacent.previous} next={adjacent.next} /> : null}

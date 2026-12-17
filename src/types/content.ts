@@ -26,7 +26,8 @@ export interface Profile {
   titleLines: readonly string[];
   positioning: string;
   location: string;
-  careerDirection: readonly string[];
+  /** Career path, current step first. `note` is shown in About only. */
+  careerDirection: readonly { title: string; note: string }[];
   /** Spoken languages with a self-assessed level, e.g. { name: 'English', level: 'Intermediate' }. */
   languages: readonly { name: string; level: string }[];
 }
@@ -44,13 +45,14 @@ export interface Result {
   approximate?: boolean;
 }
 
-/** A production problem, told without naming the client. */
-export interface Incident {
+/** A common backend problem and the owner's way of handling it. */
+export interface Problem {
   id: string;
-  symptom: string;
-  cause: string;
-  fix: string;
-  lesson: string;
+  problem: string;
+  approach: string;
+  techniques: readonly string[];
+  /** Slug of a project where this was used. */
+  project: string;
 }
 
 /**
@@ -149,14 +151,14 @@ export interface ProjectBrief {
 export interface ProjectDecision {
   id: string;
   title: string;
-  status: 'shipped' | 'in development';
+  status: 'shipped' | 'in development' | 'prototype';
   context: string;
   steps: readonly string[];
   tradeoff: string;
 }
 
 /** Which original schematic illustrates the project (see ui/ProjectVisual). */
-export type DiagramKind = 'renewal' | 'commerce' | 'accounting' | 'analytics';
+export type DiagramKind = 'renewal' | 'agents' | 'commerce' | 'accounting' | 'analytics';
 
 export interface Project {
   slug: string;
@@ -180,6 +182,8 @@ export interface Project {
   diagram: DiagramKind;
   brief: ProjectBrief;
   decisions: readonly ProjectDecision[];
+  /** Load times before and after. Empty = section omitted. */
+  results: readonly Result[];
   /** Verified technical overview for the case page. `null` = section omitted. */
   architecture: Pending<ArchitectureShowcase>;
   /** Public URL of the live project, if the owner wants to share one. */

@@ -14,8 +14,8 @@
   }
 }
 
-// Subgrid keeps symptom, facts and lesson aligned between the two columns.
-.incident {
+// Subgrid keeps problem, approach and techniques aligned between the two columns.
+.item {
   display: grid;
   gap: 1.5rem;
   align-content: start;
@@ -28,39 +28,39 @@
   }
 }
 
-.symptom {
+.problem {
   @include display;
   font-size: var(--text-xl);
   line-height: 1.05;
   max-width: 18ch;
 }
 
-.facts {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  max-width: 54ch;
-
-  > div {
-    display: grid;
-    gap: 0.25rem;
-
-    @include from(desktop) {
-      grid-template-columns: 5rem 1fr;
-    }
-  }
-
-  dt {
-    @include label;
-    padding-top: 0.3rem;
-  }
+.approach {
+  max-width: 56ch;
+  color: var(--color-text-secondary);
 }
 
-.lesson {
-  max-width: 54ch;
-  color: var(--color-accent);
+.foot {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.25rem;
+}
 
-  @include from(desktop) {
-    padding-left: 5rem;
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.link {
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 0.35em;
+
+  @include hover {
+    color: var(--color-accent);
+    text-decoration-color: currentcolor;
   }
 }

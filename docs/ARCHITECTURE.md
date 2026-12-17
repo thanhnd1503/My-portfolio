@@ -19,10 +19,10 @@ src/
     work/[slug]/page.tsx   Project detail pages (SSG via generateStaticParams)
   components/
     layout/                SiteHeader (+ client MobileNav), SkipLink
-    sections/              Hero, Results, SelectedWorks, Incidents,
+    sections/              Hero, SelectedWorks, Problems,
                            Capabilities, Experience, About, Contact — one folder each
     case/                  Case-study page: CaseHero (+ client CaseIntro), CaseOverview,
-                           Decisions, Architecture/ArchitectureShowcase,
+                           Results, Decisions, Architecture/ArchitectureShowcase,
                            ProjectPager
     ui/                    Container, SectionHeader, Tag, ProjectVisual (SVG schematics)
   content/                 Typed portfolio data (single source of truth)
